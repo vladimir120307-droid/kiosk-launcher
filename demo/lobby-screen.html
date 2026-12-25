@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lobby screen</title>
+<style>
+  :root { --bg1:#0b1020; --bg2:#121a33; --ink:#eef2f8; --dim:#93a0b8; --accent:#38bdf8; --accent2:#a78bfa; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:radial-gradient(1200px 700px at 15% 10%, #1b2a55 0%, transparent 60%), linear-gradient(135deg, var(--bg1), var(--bg2)); color:var(--ink); font-family:"Segoe UI", system-ui, sans-serif; }
+  .wrap { display:grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto 1fr auto; gap:2.2vw; height:100%; padding:3vw 3.4vw; }
+  header { grid-column:1 / 3; display:flex; justify-content:space-between; align-items:center; }
+  .brand { display:flex; align-items:center; gap:1.1vw; font-size:1.6vw; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+  .dot { width:1.1vw; height:1.1vw; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow:0 0 2vw rgba(56,189,248,.6); }
+  .screen-id { font-size:1.4vw; color:var(--dim); border:1px solid rgba(147,160,184,.35); padding:.5vw 1.2vw; border-radius:99px; }
+  .hero { display:flex; flex-direction:column; justify-content:center; }
+  .time { font-size:11vw; font-weight:200; line-height:.95; letter-spacing:-.02em; }
+  .date { font-size:2.2vw; color:var(--dim); margin-top:1vw; }
+  .welcome { margin-top:3vw; font-size:3.1vw; font-weight:600; }
+  .welcome span { background:linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .side { display:flex; flex-direction:column; gap:1.6vw; justify-content:center; }
+  .card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:1.4vw; padding:1.6vw 1.9vw; }
+  .card h3 { margin:0 0 .6vw; font-size:1.1vw; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .card p { margin:0; font-size:1.8vw; line-height:1.3; }
+  .card small { display:block; margin-top:.5vw; color:var(--dim); font-size:1.15vw; }
+  .slide { transition:opacity .8s ease; }
+  footer { grid-column:1 / 3; display:flex; justify-content:space-between; color:var(--dim); font-size:1.15vw; }
+  .bar { height:.35vw; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; width:24vw; align-self:center; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg, var(--accent), var(--accent2)); animation:fill 8s linear infinite; }
+  @keyframes fill { from { width:0 } to { width:100% } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="dot"></div>Main Lobby</div>
+    <div class="screen-id" id="screenId">Screen 1</div>
+  </header>
+  <section class="hero">
+    <div class="time" id="time">--:--</div>
+    <div class="date" id="date"></div>
+    <div class="welcome">Welcome. <span id="welcome">Have a great day.</span></div>
+  </section>
+  <section class="side">
+    <div class="card slide" id="c1"><h3>Now</h3><p id="nowText">Team meeting, Room 4</p><small id="nowSub">Until 11:30</small></div>
+    <div class="card slide" id="c2"><h3>Next</h3><p id="nextText">Product demo, Hall B</p><small id="nextSub">Starts 14:00</small></div>
+    <div class="card"><h3>Notice</h3><p id="notice">Visitors, please sign in at reception.</p></div>
+  </section>
+  <footer>
+    <div id="footLeft">Content refreshes automatically</div>
+    <div class="bar"><i></i></div>
+    <div id="footRight"></div>
+  </footer>
+</div>
+<script>
+  var params = new URLSearchParams(location.search);
+  var n = params.get('screen') || '1';
+  document.getElementById('screenId').textContent = 'Screen ' + n;
+  document.getElementById('footRight').textContent = location.protocol === 'file:' ? 'Local demo page' : location.host;
+  var notices = [
+    'Visitors, please sign in at reception.',
+    'Wi-Fi: Guest network, password at the front desk.',
+    'Fire exits are marked in green. Do not block them.',
+    'Lunch is served on level 2 from 12:00 to 14:00.'
+  ];
+  var welcomes = ['Have a great day.', 'Glad you are here.', 'Enjoy your visit.'];
+  var k = 0;
+  function tick() {
+    var d = new Date();
+    document.getElementById('time').textContent = d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+    document.getElementById('date').textContent = d.toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  }
+  function rotate() {
+    k++;
+    document.getElementById('notice').textContent = notices[k % notices.length];
+    document.getElementById('welcome').textContent = welcomes[k % welcomes.length];
+  }
+  tick(); setInterval(tick, 1000); setInterval(rotate, 8000);
+</script>
+</body>
+</html>

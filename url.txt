@@ -1,0 +1,3 @@
+# Put this screen's link on the first line that does not start with #.
+# Saving the file switches the screen to the new link within a second, no restart needed.
+https://example.com/screen-1
